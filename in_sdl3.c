@@ -242,6 +242,16 @@ in_sdl3_get_key_names(const in_drv_t *drv, int *count)
 	return key_names;
 }
 
+static int is_probed_pad(SDL_JoystickID id)
+{
+	int i;
+
+	for (i = 0; i < MAX_PADS; i++)
+		if (pads[i] != NULL && SDL_GetGamepadID(pads[i]->gamepad) == id)
+			return 1;
+	return 0;
+}
+
 /* keyboard device: drains the SDL event queue, one event at a time */
 static int collect_events(struct in_sdl_state *state, int *one_kc, int *one_down)
 {
@@ -296,10 +306,15 @@ static int collect_events(struct in_sdl_state *state, int *one_kc, int *one_down
 
 		case SDL_EVENT_GAMEPAD_ADDED:
 		case SDL_EVENT_GAMEPAD_REMOVED:
-			/* re-probing from here would free devices that
-			 * in_update() is iterating over, so just flag it */
-			hotplug_pending = 1;
-			state->redraw = 1;
+			/* pads present at startup are announced too, only
+			 * changes matter. Re-probing from here would free
+			 * devices that in_update() is iterating over, so
+			 * just flag it */
+			if (is_probed_pad(event.gdevice.which) !=
+			    (event.type == SDL_EVENT_GAMEPAD_ADDED)) {
+				hotplug_pending = 1;
+				state->redraw = 1;
+			}
 			break;
 
 		case SDL_EVENT_WINDOW_EXPOSED:
