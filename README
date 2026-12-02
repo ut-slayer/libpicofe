@@ -1,3 +1,10 @@
+Fork note (sdl3 branch): work-in-progress fork of notaz/libpicofe
+(https://github.com/notaz/libpicofe). The goal is to port the SDL backend
+(video, input/gamepads, audio) from SDL 1.2 to SDL3, for the PCSX-ReARMed
+SDL3 port in https://github.com/ut-slayer/pcsx_rearmed (sdl3 branch).
+All credit for libpicofe goes to its authors; for the official project use
+upstream.
+
 libpicofe, or LIB-PICOdrive's-FrontEnd, is an attempt to reuse PicoDrive's
 frontend code for other projects. To accommodate various needs, this is
 tripple-licensed with these licenses:
